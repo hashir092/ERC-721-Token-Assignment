@@ -5,13 +5,9 @@ import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 contract HashirNFT is ERC721, Ownable {
-
     uint256 public nextTokenId;
 
-    constructor()
-        ERC721("Hashir NFT", "HNFT")
-        Ownable(msg.sender)
-    {}
+    constructor() ERC721("Hashir NFT", "HNFT") Ownable(msg.sender) {}
 
     function mint(address to) public onlyOwner {
         _safeMint(to, nextTokenId);
